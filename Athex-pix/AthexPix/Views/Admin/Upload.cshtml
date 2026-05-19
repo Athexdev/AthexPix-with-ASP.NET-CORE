@@ -1,0 +1,87 @@
+@{
+    ViewData["Title"] = "Upload Wallpaper";
+}
+
+<div class="admin-container">
+    <div class="admin-header animate-up">
+        <div class="admin-header-title">
+            <h1>Upload Wallpaper</h1>
+            <p>Add a new gorgeous wall to AthexPix gallery</p>
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="btn-secondary">
+            <i class="fa-solid fa-arrow-left-long"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="admin-grid animate-up delay-1">
+        <!-- Sidebar Menu -->
+        <div class="admin-sidebar-menu glass">
+            <a asp-controller="Admin" asp-action="Index" class="admin-sidebar-link active">
+                <i class="fa-solid fa-images"></i> Wallpapers
+            </a>
+            <a asp-controller="Admin" asp-action="Categories" class="admin-sidebar-link">
+                <i class="fa-solid fa-tags"></i> Categories
+            </a>
+            <a asp-controller="Home" asp-action="Index" class="admin-sidebar-link">
+                <i class="fa-solid fa-eye"></i> View Live Site
+            </a>
+        </div>
+
+        <!-- Main Panel -->
+        <div class="admin-panel glass">
+            <h2 style="margin-bottom: 25px; font-weight: 600;">Wallpaper Details</h2>
+
+            <form asp-controller="Admin" asp-action="Upload" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <div asp-validation-summary="All" class="validation-summary-errors"></div>
+                }
+
+                <div class="form-group">
+                    <label for="title">Wallpaper Title</label>
+                    <input type="text" id="title" name="title" class="form-control" placeholder="e.g. Neon Cyberpunk City" required autofocus />
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="resolution">Resolution</label>
+                        <select id="resolution" name="resolution" class="form-control">
+                            <option value="HD">HD (1920x1080)</option>
+                            <option value="4K" selected>4K (3840x2160)</option>
+                            <option value="8K">8K (7680x4320)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoryId">Category</label>
+                        <select id="categoryId" name="categoryId" class="form-control" asp-items="ViewBag.Categories" required>
+                            <option value="" disabled selected>-- Select Category --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: 15px;">
+                    <label>Wallpaper File</label>
+                    <div class="upload-zone">
+                        <div id="uploadPlaceholder">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <p style="font-weight: 500;">Drag and drop your image here, or browse files</p>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Supports PNG, JPG, JPEG, WEBP</p>
+                        </div>
+                        <input type="file" id="wallpaperFile" name="wallpaperFile" accept="image/*" required />
+                        <img id="uploadPreview" class="upload-preview hidden" src="" alt="Upload Preview" />
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; display: flex; gap: 15px;">
+                    <button type="submit" class="btn-primary" style="padding: 14px 28px;">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Publish Wallpaper
+                    </button>
+                    <a asp-controller="Admin" asp-action="Index" class="btn-secondary" style="padding: 14px 28px;">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

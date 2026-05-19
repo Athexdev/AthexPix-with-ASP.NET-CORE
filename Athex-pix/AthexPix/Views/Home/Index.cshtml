@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Walls that match your vibe";
+}
+
+<!-- Dynamic Database Wallpaper Loader for JavaScript Grid Rendering -->
+<script>
+    window.dbWallpapers = @Html.Raw(ViewBag.WallpapersJson);
+</script>
+
+<!-- Hero Section -->
+<header class="hero">
+    <div class="hero-content">
+        <h1 class="animate-up">AthexPix</h1>
+        <p class="tagline animate-up delay-1">Walls that match your vibe</p>
+        <p class="tagline animate-up delay-1">~AthexDev</p>
+
+        <div class="search-container glass animate-up delay-2">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search wallpapers...">
+        </div>
+
+        <div class="hero-buttons animate-up delay-3">
+            <button class="btn-primary" onclick="scrollToGallery()">Explore Wallpapers</button>
+        </div>
+    </div>
+
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline id="heroVideo">
+            <source src="~/Video-286.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+</header>
+
+<!-- Categories -->
+<section class="categories-section" id="categories">
+    <div class="filters-container">
+        <button class="filter-btn active" data-category="all">All</button>
+        @if (ViewBag.Categories != null)
+        {
+            foreach (var category in ViewBag.Categories)
+            {
+                <button class="filter-btn" data-category="@category">@category</button>
+            }
+        }
+    </div>
+</section>
+
+<!-- Wallpaper Gallery -->
+<main id="gallery" class="gallery-section">
+    <div class="gallery-grid" id="wallpaperGrid">
+        <!-- Wallpapers will be injected here dynamically by JS -->
+    </div>
+    
+    <div id="loading" class="loading-spinner hidden">
+        <div class="spinner"></div>
+    </div>
+    
+    <div id="noResults" class="no-results hidden">
+        <i class="fa-regular fa-face-sad-tear"></i>
+        <p>No wallpapers found matching your search.</p>
+    </div>
+</main>
+
+<!-- Image Preview Modal -->
+<div id="imageModal" class="modal">
+    <div class="modal-content glass">
+        <span class="close-modal">&times;</span>
+        <div class="modal-body">
+            <div class="modal-image-container">
+                <img id="modalImage" src="" alt="Wallpaper Preview">
+            </div>
+            <div class="modal-info">
+                <div class="info-left">
+                    <h2 id="modalTitle">Wallpaper Title</h2>
+                    <div class="tags">
+                        <span id="modalCategory" class="badge">Category</span>
+                        <span id="modalResolution" class="badge outline">4K</span>
+                    </div>
+                </div>
+                <div class="info-right">
+                    <button id="modalLikeBtn" class="icon-btn large"><i class="fa-regular fa-heart"></i></button>
+                    <button id="modalDownloadBtn" class="btn-primary download-large">
+                        Download <i class="fa-solid fa-download"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

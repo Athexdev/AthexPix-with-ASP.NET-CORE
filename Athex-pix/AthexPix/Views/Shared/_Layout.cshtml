@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - AthexPix</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="~/css/style.css" asp-append-version="true">
+</head>
+
+<body>
+
+    <!-- Dynamic Alerts Container -->
+    <div class="alert-container">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="custom-alert success">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="custom-alert error">
+                <i class="fa-solid fa-circle-xmark"></i>
+                <span>@TempData["ErrorMessage"]</span>
+            </div>
+        }
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <a asp-controller="Home" asp-action="Index" class="logo">
+            <i class="fa-solid fa-layer-group"></i> AthexPix
+        </a>
+        <div class="nav-links">
+            <a asp-controller="Home" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">Home</a>
+            @if (ViewContext.RouteData.Values["controller"]?.ToString() == "Home" && ViewContext.RouteData.Values["action"]?.ToString() == "Index")
+            {
+                <a href="#gallery" onclick="scrollToGallery()">Explore</a>
+            }
+            else
+            {
+                <a asp-controller="Home" asp-action="Index" asp-fragment="gallery">Explore</a>
+            }
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-controller="Admin" asp-action="Index" class="@(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" ? "active" : "")">Admin Panel</a>
+            }
+        </div>
+        <div class="nav-actions">
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <div class="nav-user">
+                    <span>Hi, <strong>@User.Identity.Name</strong></span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" style="display: inline;">
+                        <button type="submit" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Logout</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" class="btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">Login</a>
+                <a asp-controller="Account" asp-action="Register" class="btn-primary" style="padding: 8px 16px; font-size: 0.85rem;">Sign Up</a>
+            }
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    @RenderBody()
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>AthexPix</h2>
+                <p>Walls that match your vibe</p>
+            </div>
+            <div class="social-icons">
+                <a href="https://github.com/Athexdev" target="_blank"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com/codewithdebeshh" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.linkedin.com/in/debes-nayak-247252369" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://t.me/dark_athex09" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; @DateTime.Now.Year AthexPix. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="~/js/script.js" asp-append-version="true"></script>
+</body>
+
+</html>

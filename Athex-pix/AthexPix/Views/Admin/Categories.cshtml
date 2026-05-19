@@ -1,0 +1,95 @@
+@model IEnumerable<AthexPix.Models.Category>
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<div class="admin-container">
+    <div class="admin-header animate-up">
+        <div class="admin-header-title">
+            <h1>Manage Categories</h1>
+            <p>Organize gallery filters and styles</p>
+        </div>
+        <a asp-controller="Admin" asp-action="Index" class="btn-secondary">
+            <i class="fa-solid fa-arrow-left-long"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <div class="admin-grid animate-up delay-1">
+        <!-- Sidebar Menu -->
+        <div class="admin-sidebar-menu glass">
+            <a asp-controller="Admin" asp-action="Index" class="admin-sidebar-link">
+                <i class="fa-solid fa-images"></i> Wallpapers
+            </a>
+            <a asp-controller="Admin" asp-action="Categories" class="admin-sidebar-link active">
+                <i class="fa-solid fa-tags"></i> Categories
+            </a>
+            <a asp-controller="Home" asp-action="Index" class="admin-sidebar-link">
+                <i class="fa-solid fa-eye"></i> View Live Site
+            </a>
+        </div>
+
+        <!-- Main Panel -->
+        <div class="admin-panel glass">
+            <h2 style="margin-bottom: 20px; font-weight: 600;">Add New Category</h2>
+
+            <!-- Add Category Inline Form -->
+            <form asp-controller="Admin" asp-action="AddCategory" method="post" style="display: flex; gap: 15px; margin-bottom: 40px; align-items: flex-end;">
+                @Html.AntiForgeryToken()
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <label for="name" style="margin-bottom: 6px;">Category Name</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Cyberpunk" required />
+                </div>
+                <button type="submit" class="btn-primary" style="height: 50px; padding: 0 25px;">
+                    <i class="fa-solid fa-plus"></i> Add Category
+                </button>
+            </form>
+
+            <h2 style="margin-bottom: 20px; font-weight: 600;">Active Categories (@Model.Count())</h2>
+
+            @if (!Model.Any())
+            {
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    <i class="fa-solid fa-tag" style="font-size: 3rem; opacity: 0.5; margin-bottom: 15px; display: block;"></i>
+                    <p>No categories found. Create one above to organize wallpapers.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Wallpapers Count</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var category in Model)
+                            {
+                                <tr>
+                                    <td style="font-weight: 600; font-size: 1.1rem; color: var(--secondary-color);">
+                                        <i class="fa-solid fa-tag" style="margin-right: 8px; font-size: 0.9rem; opacity: 0.7;"></i> @category.Name
+                                    </td>
+                                    <td>
+                                        <span class="badge-category" style="padding: 6px 12px; border-radius: 8px;">
+                                            @category.Wallpapers.Count walls
+                                        </span>
+                                    </td>
+                                    <td style="text-align: right;">
+                                        <form asp-controller="Admin" asp-action="DeleteCategory" asp-route-id="@category.Id" method="post" onsubmit="return confirm('Warning: Deleting this category will ALSO delete all wallpapers under it! Are you sure you want to proceed?');" style="display: inline-block;">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn-danger" style="padding: 8px 16px;">
+                                                <i class="fa-solid fa-trash"></i> Delete Category
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+    </div>
+</div>
